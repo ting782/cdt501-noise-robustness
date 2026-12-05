@@ -678,24 +678,21 @@ def attribution(doc, N):
 
 def appendix(doc, N):
     doc.add_heading("Appendix A. Code and data availability", level=1)
-    p = K.link_para(
-        doc, "https://github.com/ting782/cdt501-noise-robustness",
-        before="The harness, the measurements and the report generator are archived at\n",
-        size=10.5, space_after=6)
+    K.link_para(
+        doc, "https://github.com/ting782/cdt501-noise-robustness", size=11,
+        before="The code for the noise-stress harness, the measurement grid and the figure is "
+               "publicly available at ",
+        after=" (no account required). The repository contains the 15 CC0 paintings, the unchanged "
+              "group module src/glarelib.py, the four measurement files behind Tables 1-3 and "
+              "Figure 1, and the submitted report under report/. The same archive is attached to "
+              "this submission as CDT501_code_report1_noise.zip, so the link is a convenience "
+              "rather than the only copy.",
+        space_after=6)
     K.para(doc,
-           "The archive contains the "
-           "group's module unmodified in src/glarelib.py; the noise grid and the three comparison "
-           "blocks in src/realbench.py and src/run_real.py; the four JSON files in results/ from "
-           "which every number in this report is computed; the 15 paintings in data/clean/, which "
-           "are public-domain images from The Met Open Access (CC0); and the figure in figures/. "
-           "The same archive is submitted with this report as CDT501_code_report1_noise.zip, so "
-           "the link is a convenience rather than the only copy. To reproduce, install "
-           "requirements.txt, run python src/run_real.py grid (about thirty minutes on one core), "
-           "then python src/build_report_a.py.")
-    K.para(doc,
-           "The measurement grid was re-executed from scratch on a second machine after the "
-           "figures were finalised; all 810 rows and every metric reproduced exactly, with a "
-           "maximum absolute difference of 0.000e+00.", size=10.5, italic=True)
+           "To reproduce Table 1 run python src/run_real.py grid; README.md gives every command and "
+           "the expected output. The grid was re-executed from scratch on a second machine after the "
+           "figures were finalised: all 810 rows and every metric reproduced exactly, with a maximum "
+           "absolute difference of 0.000e+00.")
 
 
 def references(doc):
