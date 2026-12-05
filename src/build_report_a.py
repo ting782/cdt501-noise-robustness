@@ -747,6 +747,7 @@ def build(N, fig):
     section6(doc, N)
     attribution(doc, N)
     appendix(doc, N)
+    K.page_break(doc)
     references(doc)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     doc.save(OUT)
@@ -764,6 +765,7 @@ if __name__ == "__main__":
     fig = make_figure(N)
     print("figure", fig)
     print("wrote", build(N, fig))
+
 
 
 
