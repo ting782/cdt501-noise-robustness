@@ -211,6 +211,10 @@ def title_page(doc, N):
     K.table(doc, ["Student and project", "Details"], rows, [1.0, 2.55], size=9.5,
             first_col_bold=True)
 
+    K.link_para(doc, "https://github.com/ting782/cdt501-noise-robustness",
+                before="Code, data and the report source: ",
+                size=9.5, space_after=12)
+
     doc.add_heading("Relationship to the group report", level=2)
     K.para(doc, "The group's seven-stage pipeline and its evaluation protocol are the shared "
                 "starting point. Everything in the right-hand column was done by me for this paper.",
@@ -674,9 +678,12 @@ def attribution(doc, N):
 
 def appendix(doc, N):
     doc.add_heading("Appendix A. Code and data availability", level=1)
+    p = K.link_para(
+        doc, "https://github.com/ting782/cdt501-noise-robustness",
+        before="The harness, the measurements and the report generator are archived at\n",
+        size=10.5, space_after=6)
     K.para(doc,
-           "The harness, the measurements and the report generator are archived at "
-           "https://github.com/ting782/cdt501-noise-robustness. The archive contains the "
+           "The archive contains the "
            "group's module unmodified in src/glarelib.py; the noise grid and the three comparison "
            "blocks in src/realbench.py and src/run_real.py; the four JSON files in results/ from "
            "which every number in this report is computed; the 15 paintings in data/clean/, which "
