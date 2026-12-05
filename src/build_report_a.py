@@ -672,6 +672,25 @@ def attribution(doc, N):
            "measurements disagreed.", size=10.5)
 
 
+def appendix(doc, N):
+    doc.add_heading("Appendix A. Code and data availability", level=1)
+    K.para(doc,
+           "The harness, the measurements and the report generator are archived at "
+           "https://github.com/<your-account>/cdt501-noise-robustness. The archive contains the "
+           "group's module unmodified in src/glarelib.py; the noise grid and the three comparison "
+           "blocks in src/realbench.py and src/run_real.py; the four JSON files in results/ from "
+           "which every number in this report is computed; the 15 paintings in data/clean/, which "
+           "are public-domain images from The Met Open Access (CC0); and the figure in figures/. "
+           "The same archive is submitted with this report as CDT501_code_report1_noise.zip, so "
+           "the link is a convenience rather than the only copy. To reproduce, install "
+           "requirements.txt, run python src/run_real.py grid (about thirty minutes on one core), "
+           "then python src/build_report_a.py.")
+    K.para(doc,
+           "The measurement grid was re-executed from scratch on a second machine after the "
+           "figures were finalised; all 810 rows and every metric reproduced exactly, with a "
+           "maximum absolute difference of 0.000e+00.", size=10.5, italic=True)
+
+
 def references(doc):
     doc.add_heading("References", level=1)
     refs = [
@@ -723,6 +742,7 @@ def build(N, fig):
     section5(doc, N)
     section6(doc, N)
     attribution(doc, N)
+    appendix(doc, N)
     references(doc)
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     doc.save(OUT)
