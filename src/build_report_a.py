@@ -1,4 +1,4 @@
-"""Build the noise report from measurements on the group's original module."""
+﻿"""Build the noise report from measurements on the group's original module."""
 
 from __future__ import annotations
 
@@ -676,7 +676,7 @@ def appendix(doc, N):
     doc.add_heading("Appendix A. Code and data availability", level=1)
     K.para(doc,
            "The harness, the measurements and the report generator are archived at "
-           "https://github.com/<your-account>/cdt501-noise-robustness. The archive contains the "
+           "https://github.com/ting782/cdt501-noise-robustness. The archive contains the "
            "group's module unmodified in src/glarelib.py; the noise grid and the three comparison "
            "blocks in src/realbench.py and src/run_real.py; the four JSON files in results/ from "
            "which every number in this report is computed; the 15 paintings in data/clean/, which "
@@ -760,6 +760,7 @@ if __name__ == "__main__":
     fig = make_figure(N)
     print("figure", fig)
     print("wrote", build(N, fig))
+
 
 
 
